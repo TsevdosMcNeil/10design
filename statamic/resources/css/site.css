@@ -156,6 +156,30 @@ source(none) turns off the automatic scan. That scan is what picks up vendor/, t
   html {
       color: var(--color-neutral);
   }
+
+  html, body {
+    /* overflow-x: hidden; */
+    overflow-x: clip;
+    /* scrollbar-gutter: stable; */
+  }
+  /*
+  * Hide the scrollbar across the whole site.
+  * On devices with always-visible scrollbars, it takes up layout width, so the
+  * viewport changes size whenever it appears or disappears. On the home page,
+  * removing .overflow-hidden at the end of the intro (homeIntro.js) brought it
+  * back, shifting the intro logo off the real header logo and making the hero
+  * jump. Hiding it everywhere also keeps the width consistent between pages and
+  * when the menu locks scrolling.
+  */
+  html {
+    scrollbar-width: none;
+  }
+
+  /* Fallback for older Safari, which doesn't support scrollbar-width */
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
   html.lang-en {
     /* Set sans, serif or mono stack with optional custom font as default. */
     font-family: var(--font-sans-en);
