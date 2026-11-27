@@ -162,6 +162,9 @@ deploy.ini
 !safari-pinned-tab.svg
 !site.webmanifest
 
+# track this Nginx checker
+!nginx-audit.sh
+
 # Track composer files
 !statamic/composer.json
 !statamic/composer.lock

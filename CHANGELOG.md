@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+---
+
+## [1.2.9] - 2026-11-27
+
+### Changed
+
+- NGINX HTTP/2 vulnerabilities checker
 
 
 ## [1.2.8] - 2026-11-27
@@ -13,6 +20,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - `npm run build` warning when minifying CSS: `Comments in CSS use "/* ... */" instead of "//" [js-comment-in-css]`. Tailwind v4's automatic source detection was scanning files outside the theme (e.g. `vendor/james-heinrich/getid3`, Livewire's vendor JS, Supervisor config) and generating invalid arbitrary-property rules such as `.[https://www.getid3.org/...]`, `.[program:php]` and `.[wire:model=...]` in the compiled CSS.
 
 ### Changed
+- Scrollbar width
 - `resources/css/site.css`: disabled Tailwind's automatic source detection (`@import "tailwindcss" source(none);`) and declared the scanned sources explicitly with `@source`:
   - `resources/views`
   - `resources/js`
