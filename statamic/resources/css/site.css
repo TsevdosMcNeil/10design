@@ -1,9 +1,29 @@
-@import "tailwindcss";
+
+/* OLD ---> @import "tailwindcss"; */
+
+/* New
+source(none) turns off the automatic scan. That scan is what picks up vendor/, the Supervisor config, Livewire's JS and so on.
+@source paths are relative to this file (statamic/resources/css/):
+../views covers your Antlers/Blade templates (this is where most of your classes are).
+../js covers Alpine/JS files, plus tailwind.site.js itself.
+../../content covers classes typed into Bard, markdown or YAML entries (for example, the class fields Peak adds to page builder blocks).
+../../config/statamic is optional. Keep it only if you set classes in config files, such as your Bard custom colors config. You can delete it otherwise.
+*/
+@import "tailwindcss" source(none);
+
+@source "../views";
+@source "../js";
+@source "../../content";
+@source "../../config/statamic";
+
+/* *** */
+
 @import "./peak.css";
 @import "./typography.css";
 @import "./pswp.css";
 
 @config '../js/tailwind.site.js';
+
 
 @theme {
     /* Colors */

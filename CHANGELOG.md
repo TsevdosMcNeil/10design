@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 
 
+## [1.2.8] - 2026-11-27
+
+### Fixed
+- `npm run build` warning when minifying CSS: `Comments in CSS use "/* ... */" instead of "//" [js-comment-in-css]`. Tailwind v4's automatic source detection was scanning files outside the theme (e.g. `vendor/james-heinrich/getid3`, Livewire's vendor JS, Supervisor config) and generating invalid arbitrary-property rules such as `.[https://www.getid3.org/...]`, `.[program:php]` and `.[wire:model=...]` in the compiled CSS.
+
+### Changed
+- `resources/css/site.css`: disabled Tailwind's automatic source detection (`@import "tailwindcss" source(none);`) and declared the scanned sources explicitly with `@source`:
+  - `resources/views`
+  - `resources/js`
+  - `content`
+  - `config/statamic`
+
+### Notes
+- Removes the junk rules from `public/build/assets/site-*.css`, which makes the compiled CSS smaller and the build faster.
+- If a utility class is missing after this change, it is used in a folder not listed above: add another `@source` line for it.
+- Check after building: `grep -c getid3 public/build/assets/site-*.css` should return `0`.
+
+
 ## [1.2.7] - 2026-10-13
 
 ### Updated
