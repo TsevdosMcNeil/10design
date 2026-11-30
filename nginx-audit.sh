@@ -30,6 +30,8 @@ else
 fi
 
 echo "--- Domains served by host nginx"
+# server_name can span several lines: read from "server_name" up to the closing ";"
 command -v nginx >/dev/null 2>&1 && nginx -T 2>/dev/null \
-  | grep -E '^\s*server_name' | sed 's/server_name//; s/;//' | tr ' ' '\n' \
+  | awk '/^[ \t]*server_name/{f=1} f{print} /;/{f=0}' \
+  | sed 's/server_name//; s/;//' | tr -s ' \t' '\n' \
   | grep -v -E '^\s*$|^_$|localhost' | sort -u

@@ -9,10 +9,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [1.2.9] - 2026-11-27
 
+### Added
+- `docs/202611-nginx-http2-cve-droplet-check.md`: runbook for checking and fixing droplets
+  against the NGINX HTTP/2 vulnerabilities CVE-2026-123633 / CVE-2026-123007
+  (exposure check, mitigation, patching, results log).
+- `nginx-audit.sh`: read-only audit script for droplets. It reports host web servers, the nginx
+  version, HTTP/2 directives in the loaded config, nginx inside Docker containers, Docker ports
+  published to the internet, and the domains served by host nginx.
+
+### Fixed
+- `nginx-audit.sh`: domain list now includes `server_name` entries that span several lines.
+
 ### Changed
-
-- NGINX HTTP/2 vulnerabilities checker
-
+- CVE runbook: check that the Ubuntu release is still supported before patching. Recorded the
+  10Design droplet audit (not exposed; Ubuntu 24.10 end-of-life).
 
 ## [1.2.8] - 2026-11-27
 
