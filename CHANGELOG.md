@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.2.10] - 2026-12-04
+
+### Fixed
+
+ - Remove underline from card titles
+
 ## [1.2.9] - 2026-11-27
 
 ### Added
