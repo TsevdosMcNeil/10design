@@ -6,8 +6,8 @@ services:
   statamic:
     build:
       args:
-        UID: ${UID:-1000}          # PHP-FPM runs as the deploy user (pablo): deploys and CP edits share one owner
-        GID: ${GID:-1000}
+        UID: ${UID:-33}          # PHP-FPM runs as www-data
+        GID: ${GID:-33}
     container_name: 10design-app
     restart: unless-stopped
     ports:
