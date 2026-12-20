@@ -1,0 +1,20 @@
+# docker-compose.production.yml — PRODUCTION (new droplet: PHP in Docker, host nginx in front)
+# Enabled from the root .env:  COMPOSE_FILE=docker-compose.yml:docker-compose.production.yml
+# Then plain "docker compose up -d --build" in /srv/docker/10design.
+# Same idea as docker-compose.statamic.remote.yml.example: PHP-FPM published on loopback for the host nginx.
+services:
+  statamic:
+    build:
+      args:
+        UID: ${UID:-1000}          # PHP-FPM runs as the deploy user (pablo): deploys and CP edits share one owner
+        GID: ${GID:-1000}
+    container_name: 10design-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${STATAMIC_SSL_PORT:-9010}:9000"   # FastCGI for host nginx (snippets/fastcgi-statamic-docker.conf)
+    volumes:
+      - ./docker/php/conf.d/production.ini:/usr/local/etc/php/conf.d/zz-production.ini:ro
+      - ./docker/php/fpm/zz-pool.conf:/usr/local/etc/php-fpm.d/zz-pool.conf:ro
+
+  node:
+    profiles: ["build-only"]       # assets are built locally and deployed (public/build)

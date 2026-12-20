@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libmagickwand-dev \
  && rm -rf /var/lib/apt/lists/*
- 
+
 # ---- PHP extensions commonly required by Statamic/Laravel ---- #
 # gd (image manipulation), intl (i18n), mbstring, zip, exif, opcache, bcmath (often handy)
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
@@ -27,6 +27,13 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 # PHP ini
 COPY conf.d/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
 COPY conf.d/custom.ini  /usr/local/etc/php/conf.d/custom.ini
+
+# ---- Optional: run PHP-FPM as a host user (production: the deploy user) ---- #
+ARG UID=33
+ARG GID=33
+RUN if [ "$UID" != "33" ] || [ "$GID" != "33" ]; then \
+      groupmod -o -g "$GID" www-data && usermod -o -u "$UID" -g "$GID" www-data; \
+    fi
 
 WORKDIR /var/www/html
 
