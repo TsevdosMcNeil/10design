@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.3.0] - 2026-12-20
+
+### Changed
+
+ - New remote server
+
+
+
 ## [1.2.10] - 2026-12-04
 
 ### Fixed
