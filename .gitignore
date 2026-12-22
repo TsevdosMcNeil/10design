@@ -110,6 +110,9 @@ deploy.ini
 # Statamic Specific
 # -------------------------
 
+# ignore env variables
+/statamic/back.env
+
 # ignore users directories
 /statamic/users
 

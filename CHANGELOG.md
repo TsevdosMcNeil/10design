@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ---
 
+## [1.3.1] - 2026-12-22
+
+### Fixed
+- Newsletter form: signups now go to the "10 Design Marketing" Mailchimp audience instead of
+  "10 Design Newsletter". Changed in the production Control Panel (Forms > Newsletter), not by a deploy.
+
+### Changed
+- Newsletter form (production): tag changed to `Website Signup` and *Disable Opt In?* turned on,
+  so contacts are subscribed immediately, without a confirmation email.
+- `docs/MAILCHIMP.md`: added the correct form settings, audience IDs, a console command to check
+  the configuration (with and without Docker), testing steps and troubleshooting. Fixed the old
+  `10sb.localhost` link.
+
+### Notes
+- Form settings are separate in each copy of the site: `deploy.py` never uploads `resources/forms/`.
+  Change them in the Control Panel of each copy.
+
 ## [1.3.0] - 2026-12-20
 
 ### Changed
